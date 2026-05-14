@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivy Kate Patalay | Virtual Assistant Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      color: white;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 60px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: #22d3ee;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      margin-bottom: 35px;
+      font-size: 18px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #22d3ee;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #0f172a;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 30px;
+    }
+
+    .profile-circle {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #22d3ee, #06b6d4);
+      border-radius: 50%;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .info {
+      margin-top: 35px;
+    }
+
+    .info p {
+      margin-bottom: 18px;
+      color: #e2e8f0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title span {
+      color: #06b6d4;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .section-title h2 {
+      font-size: 48px;
+      margin-top: 15px;
+      font-weight: 800;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about p {
+      color: #475569;
+      font-size: 17px;
+    }
+
+    .skills-grid,
+    .tools-grid,
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+
+    .experience {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .experience-card {
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .experience-card h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .experience-card .company {
+      color: #0891b2;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .experience-card .date {
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .experience-card ul {
+      padding-left: 20px;
+    }
+
+    .experience-card li {
+      margin-bottom: 10px;
+      color: #475569;
+    }
+
+    .tools-section {
+      background: #0f172a;
+      color: white;
+    }
+
+    .tool-item {
+      background: rgba(255,255,255,0.08);
+      padding: 18px;
+      border-radius: 18px;
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .tool-item:hover {
+      background: #22d3ee;
+      color: #0f172a;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      color: white;
+      text-align: center;
+      border-radius: 40px;
+      padding: 70px 30px;
+    }
+
+    .cta h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 35px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+      }
+
+      .cta h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <div class="tag">GENERAL VIRTUAL ASSISTANT</div>
+
+        <h1>
+          Ivy Kate <br>
+          <span>Patalay</span>
+        </h1>
+
+        <p>
+          Detail-oriented Virtual Assistant with experience in administrative support,
+          customer communication, data management, remote coordination,
+          and technical assistance.
+        </p>
+
+        <div class="btn-group">
+          <a href="mailto:ivykatepatalay@gmail.com" class="btn btn-primary">
+            Hire Me
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile-circle">IK</div>
+
+        <div class="info">
+          <p>📧 ivykatepatalay@gmail.com</p>
+          <p>📱 0966-083-5559</p>
+          <p>📍 Philippines</p>
+          <p>🌍 Available Worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="container about">
+      <div>
+        <div class="section-title" style="text-align:left; margin-bottom:20px;">
+          <span>About Me</span>
+          <h2>Helping businesses stay organized and productive.</h2>
+        </div>
+      </div>
+
+      <div>
+        <p>
+          I am a reliable and organized Virtual Assistant with a strong background
+          in administrative support, office coordination, scheduling,
+          communication management, data entry, and technical support.
+          With a Bachelor of Science in Information Technology,
+          I bring both administrative and technical skills to support businesses effectively.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section style="background:#f1f5f9;">
+    <div class="container">
+      <div class="section-title">
+        <span>Expertise</span>
+        <h2>Core Skills</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card"><h3>Virtual Assistance</h3></div>
+        <div class="card"><h3>Administrative Support</h3></div>
+        <div class="card"><h3>Email & Calendar Management</h3></div>
+        <div class="card"><h3>Customer Communication</h3></div>
+        <div class="card"><h3>Data Entry & Management</h3></div>
+        <div class="card"><h3>Task Coordination</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span>Career Journey</span>
+        <h2>Work Experience</h2>
+      </div>
+
+      <div class="experience">
+        <div class="experience-card">
+          <h3>Office Assistant</h3>
+          <div class="company">First Ema West Credit Corporation</div>
+          <div class="date">February 2025 – February 2026</div>
+
+          <ul>
+            <li>Provided daily administrative and clerical support.</li>
+            <li>Managed accurate data entry and records maintenance.</li>
+            <li>Handled professional client communication.</li>
+            <li>Assisted with scheduling and reporting.</li>
+          </ul>
+        </div>
+
+        <div class="experience-card">
+          <h3>Web Developer Intern</h3>
+          <div class="company">Provincial Government of Ilocos Sur</div>
+          <div class="date">March 2024 – June 2024</div>
+
+          <ul>
+            <li>Assisted in website updates and maintenance.</li>
+            <li>Performed basic HTML and CSS edits.</li>
+            <li>Supported responsive design testing.</li>
+            <li>Prepared technical reports and documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools-section">
+    <div class="container">
+      <div class="section-title">
+        <span>Platforms & Tools</span>
+        <h2>Skills & Tools</h2>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-item">Microsoft Office</div>
+        <div class="tool-item">Google Workspace</div>
+        <div class="tool-item">Trello</div>
+        <div class="tool-item">Asana</div>
+        <div class="tool-item">Slack</div>
+        <div class="tool-item">Zoom</div>
+        <div class="tool-item">HTML</div>
+        <div class="tool-item">CSS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span>Achievements</span>
+        <h2>Certifications</h2>
+      </div>
+
+      <div class="cert-grid">
+        <div class="card"><h3>Fortinet Certified Associate in Cybersecurity</h3></div>
+        <div class="card"><h3>Fortinet Certified Fundamentals in Cybersecurity</h3></div>
+        <div class="card"><h3>FortiGate 7.4 Operator</h3></div>
+        <div class="card"><h3>Data Analytics Certification</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <h2>Let’s Work Together</h2>
+
+        <p>
+          Open for long-term, project-based, and remote virtual assistant opportunities.
+        </p>
+
+        <div class="btn-group" style="justify-content:center;">
+          <a href="mailto:ivykatepatalay@gmail.com" class="btn btn-primary">
+            Email Me
+          </a>
+
+          <a href="tel:09660835559" class="btn btn-outline">
+            Call Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ivy Kate Patalay • Virtual Assistant Portfolio
+  </footer>
+
+</body>
+</html>
